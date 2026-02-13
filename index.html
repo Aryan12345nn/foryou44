@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Kiss Day · for Ishu ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #ffc0cb 0%, #ffe4ec 40%, #fff0f5 100%);
+      font-family: 'Segoe UI', 'Brush Script MT', 'Georgia', cursive, system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.5rem 1rem 3rem;
+      touch-action: pan-y pinch-zoom; /* allow vertical scroll */
+      overflow-x: hidden;
+    }
+
+    .kiss-card {
+      position: relative;
+      z-index: 5;
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 250, 250, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 60px 60px 40px 40px;
+      padding: 2rem 1.5rem 2.8rem;
+      box-shadow: 0 30px 40px rgba(200, 40, 70, 0.25),
+                  0 0 0 2px #fff8 inset,
+                  0 0 0 5px #ffb6c1 inset;
+      text-align: center;
+      border: 2px solid #ff99aa;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 14vw, 5rem);
+      color: #b3003b;
+      text-shadow: 3px 3px 0 #ffe0e5, 6px 6px 15px rgba(200, 60, 80, 0.4);
+      margin-bottom: 0.2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      word-break: break-word;
+    }
+
+    .ishu-name {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      color: #d44e6c;
+      background: rgba(255, 255, 255, 0.5);
+      display: inline-block;
+      padding: 0.2rem 2rem;
+      border-radius: 50px;
+      margin-top: 0.2rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Brush Script MT', cursive;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 4px 8px #ffa5b9;
+    }
+
+    /* GIF grid */
+    .gif-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 2rem 0 2rem;
+    }
+
+    .gif-item {
+      flex: 1 1 180px;
+      min-width: 150px;
+      max-width: 260px;
+      background: rgba(255, 230, 240, 0.5);
+      border-radius: 40px;
+      padding: 0.7rem 0.5rem 0.2rem;
+      box-shadow: 0 15px 20px #fba5b9;
+      border: 3px solid white;
+      transition: transform 0.2s ease;
+    }
+
+    .gif-item:hover {
+      transform: scale(1.02);
+    }
+
+    .tenor-gif-embed {
+      width: 100%;
+      border-radius: 30px;
+      overflow: hidden;
+      pointer-events: auto;
+    }
+
+    /* ---------- IMAGE PLACEHOLDER (for you & Ishu) ---------- */
+    .us-photo-section {
+      margin: 2.2rem auto 1rem;
+      max-width: 400px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 50px;
+      padding: 1.5rem 1rem;
+      border: 4px dashed #ff4d6d;
+      box-shadow: 0 10px 20px #ffa7b9;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .photo-placeholder .camera-icon {
+      font-size: 4rem;
+      line-height: 1;
+    }
+
+    .photo-placeholder p {
+      font-size: 2rem;
+      color: #a50034;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 0.3rem 1.5rem;
+      border-radius: 60px;
+      font-family: 'Brush Script MT', cursive;
+      border: 1px solid white;
+    }
+
+    /* This is the actual image box – replace the gray div with your <img> tag */
+    .image-box {
+      width: 100%;
+      background: #f5d1da;
+      border-radius: 40px;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 1.3rem;
+      color: #a52a4a;
+      border: 3px solid white;
+      box-shadow: inset 0 0 0 2px #ffb3c6;
+      margin: 0.5rem 0;
+    }
+
+    .image-box span {
+      display: block;
+      font-size: 1.5rem;
+      background: rgba(255, 255, 255, 0.5);
+      padding: 0.5rem;
+      border-radius: 30px;
+    }
+
+    /* hint on how to replace */
+    .replace-hint {
+      font-size: 1.1rem;
+      color: #7c3a4a;
+      background: #ffe2eb;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-top: 0.5rem;
+    }
+
+    /* message & quote */
+    .message {
+      font-size: clamp(1.3rem, 5vw, 1.9rem);
+      color: #a8003a;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(4px);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      line-height: 1.5;
+      margin: 1.5rem 0 1rem;
+      border: 1px dashed #ff6f91;
+    }
+
+    .quote {
+      font-size: 1.3rem;
+      color: #5e2a3a;
+      background: rgba(255, 220, 230, 0.8);
+      padding: 0.7rem 1.2rem;
+      border-radius: 30px;
+      font-style: italic;
+      border-left: 6px solid #ff4d6d;
+    }
+
+    /* heart trail (same as before) */
+    .trail-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .heart-particle {
+      position: absolute;
+      color: #ff1a4c;
+      font-size: 0;
+      animation: kissFloat 1.1s ease-out forwards;
+      filter: drop-shadow(0 0 6px #ff99bb);
+      will-change: transform, opacity;
+      font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+    }
+
+    @keyframes kissFloat {
+      0% { opacity: 1; transform: translate(0,0) scale(0.8) rotate(0deg); }
+      40% { opacity: 0.9; transform: translate(6px, -18px) scale(1.2) rotate(15deg); }
+      80% { opacity: 0.3; transform: translate(-4px, -38px) scale(0.7) rotate(-8deg); }
+      100% { opacity: 0; transform: translate(0, -60px) scale(0.2) rotate(25deg); }
+    }
+
+    .static-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.15;
+    }
+
+    .static-hearts span {
+      position: absolute;
+      font-size: 3rem;
+      color: #ff5a7a;
+      animation: twinkle 5s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(1); }
+      100% { opacity: 0.7; transform: scale(1.2); }
+    }
+
+    .footer-note {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #b13e5c;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 0.4rem 1.5rem;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+    }
+
+    @media (max-width: 600px) {
+      .kiss-card {
+        padding: 1.5rem 0.8rem 2rem;
+        border-radius: 40px;
+      }
+      .gif-item {
+        min-width: 130px;
+        max-width: 200px;
+      }
+      .us-photo-section {
+        max-width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="static-hearts" id="staticHearts"></div>
+
+  <div class="kiss-card">
+    <h1>💋 KISS DAY 💋</h1>
+    <div class="ishu-name">for my Ishu ❤️</div>
+
+    <!-- three GIFs -->
+    <div class="gif-grid">
+      <div class="gif-item">
+        <div class="tenor-gif-embed" data-postid="7840433868827523099" data-share-method="host" data-aspect-ratio="1" data-width="100%">
+          <a href="https://tenor.com/view/bubu-dudu-sseeyall-gif-7840433868827523099">Bubu Dudu Sseeyall Sticker</a> from <a href="https://tenor.com/search/bubu+dudu-stickers">Bubu Dudu Stickers</a>
+        </div>
+      </div>
+      <div class="gif-item">
+        <div class="tenor-gif-embed" data-postid="11000884495126033687" data-share-method="host" data-aspect-ratio="1.05769" data-width="100%">
+          <a href="https://tenor.com/view/cute-bears-gif-11000884495126033687">Cute Bears Sticker</a> from <a href="https://tenor.com/search/cute+bears-stickers">Cute Bears Stickers</a>
+        </div>
+      </div>
+      <div class="gif-item">
+        <div class="tenor-gif-embed" data-postid="13073425884211984246" data-share-method="host" data-aspect-ratio="1.04622" data-width="100%">
+          <a href="https://tenor.com/view/bubu-dudu-bubu-dudu-bubbu-tonibear-gif-13073425884211984246">Bubu Dudu Sticker</a> from <a href="https://tenor.com/search/bubu-stickers">Bubu Stickers</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tenor embed script -->
+    <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+
+    <!-- ========== YOUR PHOTO SECTION ========== -->
+    <!-- Replace the content inside .image-box with your own <img> tag -->
+    <div class="us-photo-section">
+      <div class="photo-placeholder">
+        <div class="camera-icon">📸❤️</div>
+        <p>Ishu & me</p>
+        <!-- THIS IS THE IMAGE CONTAINER: replace the div below with your image -->
+       <img src="us2.jpg" alt="Ishu and me" style="width:100%; border-radius:40px; display:block;">
+      </div>
+    </div>
+
+    <div class="message">
+      💖 Every kiss whispers your name, Ishu 💖
+    </div>
+    <div class="quote">
+      "A kiss is a secret told to the mouth."<br> — all mine, forever
+    </div>
+    <div class="footer-note">
+      ♡ move your cursor / touch – hearts follow you ♡
+    </div>
+  </div>
+
+  <div class="trail-hearts" id="heartTrail"></div>
+
+  <script>
+    (function() {
+      // static hearts background
+      const staticContainer = document.getElementById('staticHearts');
+      for (let i = 0; i < 22; i++) {
+        const span = document.createElement('span');
+        span.innerHTML = '❤️';
+        span.style.left = Math.random() * 100 + '%';
+        span.style.top = Math.random() * 100 + '%';
+        span.style.fontSize = (Math.random() * 45 + 15) + 'px';
+        span.style.transform = `rotate(${Math.random() * 50 - 25}deg)`;
+        span.style.animationDelay = (Math.random() * 5) + 's';
+        span.style.opacity = 0.2 + Math.random() * 0.3;
+        staticContainer.appendChild(span);
+      }
+
+      // heart trail
+      const trailContainer = document.getElementById('heartTrail');
+      let lastHeartTime = 0;
+      const THROTTLE_MS = 20;
+
+      function createHeartAt(x, y) {
+        const now = performance.now();
+        if (now - lastHeartTime < THROTTLE_MS) return;
+        lastHeartTime = now;
+
+        const heart = document.createElement('div');
+        heart.className = 'heart-particle';
+
+        const size = Math.floor(Math.random() * 30 + 20);
+        heart.style.fontSize = size + 'px';
+        
+        const offsetX = (Math.random() - 0.5) * 22;
+        const offsetY = (Math.random() - 0.5) * 16;
+        heart.style.left = (x - size/2 + offsetX) + 'px';
+        heart.style.top = (y - size/2 + offsetY) + 'px';
+        
+        const rotate = (Math.random() * 60 - 30);
+        heart.style.transform = `rotate(${rotate}deg)`;
+        
+        const symbols = ['❤️', '🧡', '❤️', '💋', '❤️', '😘', '❤️'];
+        heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.style.color = '#e5003a';
+        
+        trailContainer.appendChild(heart);
+
+        setTimeout(() => {
+          if (heart.parentNode) heart.remove();
+        }, 1100);
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        createHeartAt(e.clientX, e.clientY);
+      });
+
+      document.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        if (touch) {
+          createHeartAt(touch.clientX, touch.clientY);
+        }
+      }, { passive: false });
+
+      document.addEventListener('click', (e) => {
+        createHeartAt(e.clientX, e.clientY);
+      });
+      document.addEventListener('touchstart', (e) => {
+        const touch = e.touches[0];
+        if (touch) {
+          createHeartAt(touch.clientX, touch.clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          createHeartAt(window.innerWidth / 2, window.innerHeight / 2);
+          createHeartAt(window.innerWidth / 2 - 30, window.innerHeight / 2 - 20);
+          createHeartAt(window.innerWidth / 2 + 40, window.innerHeight / 2 - 10);
+        }, 200);
+      });
+    })();
+  </script>
+</body>
+</html>
