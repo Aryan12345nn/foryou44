@@ -400,5 +400,27 @@
       });
     })();
   </script>
+
+
+
+<audio id="player" src="song22.mp3" preload="auto"></audio>
+
+<script>
+function startAudio() {
+    const audio = document.getElementById('player');
+    audio.play().catch(e => console.log(e));
+
+    window.removeEventListener('scroll', startAudio);
+    window.removeEventListener('click', startAudio);
+    window.removeEventListener('keydown', startAudio);
+    window.removeEventListener('touchstart', startAudio);
+}
+
+window.addEventListener('scroll', startAudio);
+window.addEventListener('click', startAudio);
+window.addEventListener('keydown', startAudio);
+window.addEventListener('touchstart', startAudio);
+</script>
+
 </body>
 </html>
